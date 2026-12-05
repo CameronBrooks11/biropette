@@ -18,8 +18,9 @@ for every number, is `docs/design.md`. Read it before changing the model.
 
 ## Layout
 
-- `cad/v0/` holds the original Biropette and its exports. It is frozen and
-  kept for comparison and attribution. Do not edit it.
+- `cad/v0/` holds the original Biropette. It is frozen and kept for
+  comparison and attribution. Do not edit it. Its STLs are rendered, not
+  committed.
 - `cad/` holds the v1 model:
   - `cad/main.scad` is the only file that draws. It holds the Customizer and
     a `part` selector: `report` and the seal-rig parts.
@@ -50,6 +51,8 @@ for every number, is `docs/design.md`. Read it before changing the model.
   require a manifold mesh (about 1 min).
 - `just print`: export every printed part to
   `build/print/<size>-<part>-<variant>.stl`, checked like `just test`.
+- `just print-v0`: export the v0 pipette's parts and the rack's pieces to
+  `build/print/v0/`, one STL each.
 - `python3 scripts/sizing.py`: sizing figures.
 
 Run `just check && just test` before every commit.

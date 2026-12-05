@@ -41,6 +41,23 @@ print:
     done; done; done
     @ls -l build/print/*.stl
 
+[doc("Export the v0 pipette's parts A to G and the rack's two pieces to build/print/v0/, checked like just test")]
+print-v0:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    raw=build/print/v0/raw
+    for p in A B C D E F G; do
+        defs=()
+        for q in A B C D E F G; do [ "$q" = "$p" ] && v=true || v=false; defs+=(-D "show_part$q=$v"); done
+        scripts/render.sh stl "$raw/part$p" "${defs[@]}" cad/v0/pipette.scad
+        cp "$raw/part$p"/pipette*.stl "build/print/v0/part${p}_v0.stl"
+    done
+    scripts/render.sh stl "$raw/top-beam" -D show_top_beam=true -D show_side_support=false cad/v0/pipette-rack.scad
+    cp "$raw/top-beam"/pipette-rack*.stl build/print/v0/pipette-rack-top-beam.stl
+    scripts/render.sh stl "$raw/side-support" -D show_top_beam=false -D show_side_support=true cad/v0/pipette-rack.scad
+    cp "$raw/side-support"/pipette-rack*.stl build/print/v0/pipette-rack-side-support.stl
+    ls -l build/print/v0/*.stl
+
 [doc("Print the derived figures, the parts to buy and the open items for one size")]
 report size="P200":
     scripts/render.sh echo build/report -D 'size="{{ size }}"' cad/main.scad

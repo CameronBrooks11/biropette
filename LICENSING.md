@@ -8,7 +8,7 @@ The repository holds two bodies of work under different terms:
 
 - **v0**, the original Biropette by BadenLab, which this repository adapts
   under its original licence, Creative Commons Attribution-ShareAlike 4.0
-  (`CC-BY-SA-4.0`).
+  (`CC-BY-SA-4.0`, [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt)).
 - **v1**, the redesign, which is new work. Its software is under the GNU
   General Public License v3.0 or later (`GPL-3.0-or-later`,
   [`LICENSES/GPL-3.0-or-later.txt`](LICENSES/GPL-3.0-or-later.txt)). Its
@@ -24,7 +24,7 @@ full picture lives.
 
 | Path | Licence |
 | --- | --- |
-| `cad/v0/`, `docs/v0/`, `assets/images/` | `CC-BY-SA-4.0` (see [v0](#v0-the-original-biropette)) |
+| `cad/v0/`, `docs/v0/`, `assets/images/`, and the STLs `just print-v0` renders from `cad/v0/` | `CC-BY-SA-4.0` (see [v0](#v0-the-original-biropette)) |
 | `cad/` (other than `cad/v0/`): parametric CAD source and its data | `GPL-3.0-or-later` **and** `CERN-OHL-S-2.0` |
 | `cad/` (other than `cad/v0/`): geometry (STL, STEP, 3MF), drawings and bills of materials generated from that source | `CERN-OHL-S-2.0` |
 | `scripts/`, `justfile` and other build tooling | `GPL-3.0-or-later` |
@@ -53,6 +53,9 @@ Both are licensed under CC BY-SA 4.0,
 - The rack was revised.
 - The assembly guide was transcribed to Markdown from the v15 PDF.
 - The models were exported to STL and 3MF.
+
+**Changes, 2026:** the STL and 3MF exports are no longer committed. The STLs
+are rendered from the source with `just print-v0`.
 
 These adaptations are licensed under CC BY-SA 4.0. The v1 redesign does not
 reuse v0 geometry, code or text; it credits the Biropette as its origin.

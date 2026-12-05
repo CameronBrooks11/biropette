@@ -19,7 +19,8 @@ original design is kept unchanged in [cad/v0/](cad/v0/).
 
 ## Repository layout
 
-- `cad/v0/`: the original Biropette and its print files (frozen)
+- `cad/v0/`: the original Biropette (frozen)
+- `cad/`: the v1 model, from part registries and one derivation
 - `docs/`: design basis and the original guide
 - `scripts/`: render gate and sizing calculations
 
@@ -37,9 +38,30 @@ and the rack from:
 
 - https://www.thingiverse.com/thing:257254
 
+## Printing
+
+Print files are rendered, not committed:
+
+- `just print` exports the v1 seal-rig parts to `build/print/`.
+- `just print-v0` exports the original pipette's parts A to G and the rack's
+  top beam and side support to `build/print/v0/`, one STL each.
+
+The settings used for the first v0 prints are in
+[cad/v0/README.md](cad/v0/README.md).
+
 ## License
 
-The v1 redesign is GPL-3.0-or-later (software) and CERN-OHL-S-2.0 (hardware);
-parametric CAD source is under both. The original Biropette files in `cad/v0/`,
-`docs/v0/` and `assets/images/` are adapted from BadenLab's work and stay under
-CC BY-SA 4.0. See [LICENSING.md](LICENSING.md) for what applies where.
+The v1 redesign is GPL-3.0-or-later (software) and CERN-OHL-S-2.0
+(hardware), and its parametric CAD source is under both.
+
+The original Biropette files in `cad/v0/`, `docs/v0/` and `assets/images/`
+are adapted from BadenLab's work and stay under
+[CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt):
+
+- "Biropette: customisable, high precision pipette." by BadenLab (Tom Baden),
+  <https://www.thingiverse.com/thing:255519>.
+- "Rack for Biropettes, Customizable" by BadenLab (Tom Baden),
+  <https://www.thingiverse.com/thing:257254>.
+
+See [LICENSING.md](LICENSING.md) for what applies where and the changes made
+to the originals.
