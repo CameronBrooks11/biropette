@@ -1,7 +1,8 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-# OpenSCAD 2021.01 is the oldest release the models must render on; on this
-# workstation the `openscad` wrapper reads OPENSCAD_CHANNEL (stable = 2021.01).
+# OpenSCAD 2021.01 is the oldest release the models must render on.
+# OPENSCAD_CHANNEL is for an `openscad` wrapper that switches between a
+# stable 2021.01 and a nightly build; a plain install ignores it.
 export OPENSCAD_CHANNEL := env("OPENSCAD_CHANNEL", "stable")
 
 # Every v0 file that draws. Files not listed here must not emit geometry.
