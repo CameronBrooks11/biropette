@@ -97,8 +97,9 @@ For every reading, record:
 - room temperature;
 - the readings.
 
-Put the results in the issue tracker against the seal-friction issue, or as
-a CSV under `data/` once one exists. The friction figure replaces
+Post the results on
+[#1](https://github.com/CameronBrooks11/biropette/issues/1), or add them as
+a CSV under `data/` once that folder exists. The friction figure replaces
 `planning_squeeze` and the Parker estimate in `cad/data/ergonomics.scad`,
 and the springs are chosen from it.
 
