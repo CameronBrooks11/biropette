@@ -10,6 +10,23 @@ Optimised for fast printing without supports. The pipette works by creating an a
 
 Note that key variables are flagged in the OpenSCAD files and linked into the Thingiverse customiser – like this different volume and precision builds can be easily implemented.
 
+## Status
+
+v1 is being redesigned as an adjustable air-displacement pipette, with a
+bought piston and seals, aimed at ISO 8655-2. Single-channel P200 and P1000
+come first. The design basis is in [docs/design.md](docs/design.md). The
+original design is kept unchanged in [cad/v0/](cad/v0/).
+
+## Repository layout
+
+- `cad/v0/`: the original Biropette (frozen)
+- `cad/`: the v1 model, from part registries and one derivation
+- `docs/`: design basis and the original guide
+- `scripts/`: render gate and sizing calculations
+
+`just check` renders the models (OpenSCAD 2021.01 or newer) and `just test`
+exports them to STL.
+
 ## Acknowledgement
 
 Started from at v16 from:
@@ -23,27 +40,28 @@ and the rack from:
 
 ## Printing
 
-`just prints` renders the pipette's parts A to G and the rack's top beam and
-side support into `prints/`, one STL each. The first set was printed on a
-Prusa i3 MK3S in PrusaSlicer 2.9.1:
+Print files are rendered, not committed:
 
-- pipette: 0.4 mm nozzle, profile 0.15mm QUALITY @MK3, Prusa PETG at
-  240 °C, bed 90 °C; 0.15 mm layers, 2 perimeters, 5 bottom and 6 top solid
-  layers, 15 % gyroid infill, no supports.
-- rack: 0.8 mm nozzle, profile 0.40mm QUALITY @0.8 nozzle, Prusa PETG at
-  250 °C, bed 90 °C; 0.4 mm layers, 3 perimeters, 3 bottom and 4 top solid
-  layers, 25 % adaptive cubic infill, no supports.
+- `just print` exports the v1 seal-rig parts to `build/print/`.
+- `just print-v0` exports the original pipette's parts A to G and the rack's
+  top beam and side support to `build/print/v0/`, one STL each.
 
-## Licence
+The settings used for the first v0 prints are in
+[cad/v0/README.md](cad/v0/README.md).
 
-[CC BY-SA 4.0](LICENSE), the licence of the original it is adapted from:
+## License
+
+The v1 redesign is GPL-3.0-or-later (software) and CERN-OHL-S-2.0
+(hardware), and its parametric CAD source is under both.
+
+The original Biropette files in `cad/v0/`, `docs/v0/` and `assets/images/`
+are adapted from BadenLab's work and stay under
+[CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt):
 
 - "Biropette: customisable, high precision pipette." by BadenLab (Tom Baden),
-  <https://www.thingiverse.com/thing:255519>, CC BY-SA 4.0.
+  <https://www.thingiverse.com/thing:255519>.
 - "Rack for Biropettes, Customizable" by BadenLab (Tom Baden),
-  <https://www.thingiverse.com/thing:257254>, CC BY-SA 4.0.
+  <https://www.thingiverse.com/thing:257254>.
 
-Changes, 2025: the OpenSCAD source was reformatted, restructured and renamed;
-the rack was revised; the assembly guide was transcribed to Markdown from the
-v15 PDF; the models were exported to STL and 3MF. These changes are also
-licensed under CC BY-SA 4.0.
+See [LICENSING.md](LICENSING.md) for what applies where and the changes made
+to the originals.
